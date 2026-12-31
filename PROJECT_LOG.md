@@ -1,0 +1,59 @@
+# Project Consistency & Change Log
+
+This file is the single source of truth for **nx-site_backend** architecture, schema, endpoints, environment contracts, and change history. All contributors and agents must update this log whenever any of these change.
+
+## 1. Project Identity & Stack
+
+| Property | Value |
+| --- | --- |
+| Package Name | `nx-site_backend` |
+| GitHub Repository | `https://github.com/ushanrashmika23/nz-site_backend` |
+| Runtime | Node.js (v24+) + TypeScript (CommonJS) |
+| Web Framework | Express 5 (`src/app.ts`, `src/server.ts`) |
+| ORM & Local DB | Prisma `7.10.1` + `@prisma/adapter-better-sqlite3` (`dev.db`) |
+| Remote SQL DB | Cloudflare D1 via REST API (`src/services/d1.service.ts`) |
+| Object Storage | Cloudflare R2 via `@aws-sdk/client-s3` (`src/services/r2.service.ts`) |
+| Validation | Zod v4 |
+| Branches | `main` (prod), `dev` (integration), `dev1` (active dev) |
+
+## 2. Database Schema & Migrations
+
+- **Schema:** [prisma/schema.prisma](./prisma/schema.prisma) (`provider = "sqlite"`)
+- **Config:** [prisma7.config.ts](./prisma7.config.ts)
+- **Models:**
+  - `MediaAsset` — Tracks R2 objects (`id`, `key`, `fileName`, `contentType`, `size`, `url`, `createdAt`, `updatedAt`)
+  - `ContactSubmission` — Stores contact/lead inquiries (`id`, `name`, `email`, `company`, `subject`, `message`, `status`, `createdAt`, `updatedAt`)
+- **Migrations:**
+  - `20261231102111_init` — Initial creation of `MediaAsset` and `ContactSubmission` tables.
+
+## 3. API Endpoint Registry (`/api/v1`)
+
+| Method | Path | Controller | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/v1/health` | `health.controller#getHealth` | Service health check |
+| `GET` | `/api/v1/health/db` | `health.controller#getDatabaseHealth` | Prisma + Cloudflare D1 connectivity check |
+| `GET` | `/api/v1/storage/assets` | `storage.controller#listAssets` | List latest 50 media assets |
+| `POST` | `/api/v1/storage/presign` | `storage.controller#createPresignedUpload` | Generate R2 presigned PUT URL |
+| `POST` | `/api/v1/storage/upload` | `storage.controller#uploadAsset` | Multipart upload to R2 + DB record |
+| `DELETE` | `/api/v1/storage/assets/:id` | `storage.controller#deleteAsset` | Delete asset from R2 + DB |
+| `POST` | `/api/v1/contacts` | `contact.controller#createContact` | Create contact submission |
+| `GET` | `/api/v1/contacts` | `contact.controller#listContacts` | List latest 50 contact submissions |
+| `GET` | `/api/v1/contacts/:id` | `contact.controller#getContactById` | Get contact submission by ID |
+| `PATCH` | `/api/v1/contacts/:id/status` | `contact.controller#updateContactStatus` | Update status (`NEW`, `REVIEWED`, `ARCHIVED`) |
+
+## 4. Environment Variable Contract
+
+Defined in [src/config/env.ts](./src/config/env.ts) and documented in [.env.example](./.env.example):
+- `NODE_ENV`, `PORT`, `CORS_ORIGIN`, `DATABASE_URL`
+- `CLOUDFLARE_ACCOUNT_ID`, `CLOUDFLARE_API_TOKEN`, `D1_DATABASE_ID`
+- `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL`
+
+## 5. Change Log
+
+### 2026-12-31 — Initial Backend Setup & Governance
+- Initialized pure Node.js + Express + TypeScript backend in `nx-site_backend` (removed Cloudflare Workers bindings).
+- Configured Prisma `7.10.1` with SQLite (`better-sqlite3`) and initial migration `20261231102111_init`.
+- Added Cloudflare D1 REST HTTP service (`src/services/d1.service.ts`) and R2 S3 service (`src/services/r2.service.ts`).
+- Organized endpoints into `src/controllers/`, `src/routes/`, `src/services/`, `src/middlewares/`, and `src/config/`.
+- Added structured runtime logger (`src/config/logger.ts`), `AGENTS.md`, `.agents/rules/git-and-consistency.md`, `BRANCHING.md`, and `PROJECT_LOG.md`.
+- Created public GitHub repository `ushanrashmika23/nz-site_backend` and pushed `main`, `dev`, and `dev1`.

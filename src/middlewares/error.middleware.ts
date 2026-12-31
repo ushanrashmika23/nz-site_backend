@@ -1,5 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { env } from "../config/env";
+import { logger } from "../config/logger";
 
 export class AppError extends Error {
   constructor(
@@ -22,7 +23,9 @@ export function errorHandler(
     return;
   }
 
-  console.error("Unhandled error:", err);
+  logger.error("request.unhandled_error", {
+    message: err instanceof Error ? err.message : String(err),
+  });
   const message =
     env.NODE_ENV === "production" || !(err instanceof Error)
       ? undefined
