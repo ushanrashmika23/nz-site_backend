@@ -39,3 +39,12 @@ Before committing any code change:
    - Controllers (`src/controllers/`) handle request parsing/validation (Zod) and HTTP responses.
    - Services (`src/services/`) own business logic, Prisma queries, D1 REST calls, and R2 S3 operations.
    - Config (`src/config/`) owns env validation, singletons (`prisma`, `r2`), and structured logging (`logger`).
+
+## 4. Subagents & Inter-Agent Communication
+
+When delegating work across multiple tasks or domains, follow [.agents/rules/subagents-and-communication.md](./.agents/rules/subagents-and-communication.md) and use the role specs in `.agents/subagents/`:
+- `api-engineer` ([api-engineer.md](./.agents/subagents/api-engineer.md))
+- `data-storage-engineer` ([data-storage-engineer.md](./.agents/subagents/data-storage-engineer.md))
+- `git-consistency-guardian` ([git-consistency-guardian.md](./.agents/subagents/git-consistency-guardian.md))
+- `qa-verifier` ([qa-verifier.md](./.agents/subagents/qa-verifier.md))
+

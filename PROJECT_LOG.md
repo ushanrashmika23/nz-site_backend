@@ -56,4 +56,5 @@ Defined in [src/config/env.ts](./src/config/env.ts) and documented in [.env.exam
 - Added Cloudflare D1 REST HTTP service (`src/services/d1.service.ts`) and R2 S3 service (`src/services/r2.service.ts`).
 - Organized endpoints into `src/controllers/`, `src/routes/`, `src/services/`, `src/middlewares/`, and `src/config/`.
 - Added structured runtime logger (`src/config/logger.ts`), `AGENTS.md`, `.agents/rules/git-and-consistency.md`, `BRANCHING.md`, and `PROJECT_LOG.md`.
+- Added subagent definitions (`.agents/subagents/api-engineer.md`, `data-storage-engineer.md`, `git-consistency-guardian.md`, `qa-verifier.md`) and inter-agent communication rules (`.agents/rules/subagents-and-communication.md`).
 - Created public GitHub repository `ushanrashmika23/nz-site_backend` and pushed `main`, `dev`, and `dev1`.
