@@ -1,0 +1,55 @@
+# nx-site-backend
+
+Pure **Node.js** + **Express** + **TypeScript** backend for One Digital using **Prisma**, **Cloudflare D1** (via REST API + local SQLite via Prisma), and **Cloudflare R2** (via S3-compatible SDK).
+
+## Folder Structure
+
+```text
+src/
+├── config/          # Environment validation, Prisma client, R2 S3 client
+├── controllers/     # Request handlers (health, storage, contacts)
+├── middlewares/     # Error handler, 404 handler, Multer file upload
+├── routes/          # Express routers mounted under /api/v1
+├── services/        # Business logic, Cloudflare D1 HTTP client, R2 service
+├── app.ts           # Express app setup
+└── server.ts        # Node.js HTTP server & graceful shutdown
+```
+
+## Getting Started
+
+1. **Configure `.env`**:
+   Copy `.env.example` to `.env` and fill in your `CLOUDFLARE_*`, `D1_DATABASE_ID`, and `R2_*` credentials.
+
+2. **Generate Prisma Client & run local migration**:
+   ```bash
+   npm run db:generate
+   npm run db:migrate:dev -- --name init
+   ```
+
+3. **Run in development**:
+   ```bash
+   npm run dev
+   ```
+
+4. **Build & run in production**:
+   ```bash
+   npm run build
+   npm start
+   ```
+
+## API Endpoints (`/api/v1`)
+
+- `GET /api/v1/health` — Service health check
+- `GET /api/v1/health/db` — Prisma + Cloudflare D1 connectivity check
+- `GET /api/v1/storage/assets` — List uploaded media assets
+- `POST /api/v1/storage/presign` — Generate a presigned R2 upload URL
+- `POST /api/v1/storage/upload` — Upload a file directly to R2 (`multipart/form-data`, field `file`)
+- `DELETE /api/v1/storage/assets/:id` — Delete asset from R2 and database
+- `POST /api/v1/contacts` — Create a contact submission
+- `GET /api/v1/contacts` — List contact submissions
+- `GET /api/v1/contacts/:id` — Get a contact submission by ID
+- `PATCH /api/v1/contacts/:id/status` — Update submission status (`NEW`, `REVIEWED`, `ARCHIVED`)
+
+## Git Branching Strategy
+
+See [BRANCHING.md](./BRANCHING.md) for branch naming, merge rules, and workflow conventions.
