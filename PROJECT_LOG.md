@@ -57,6 +57,10 @@ Defined in [src/config/env.ts](./src/config/env.ts) and documented in [.env.exam
 
 ## 5. Change Log
 
+### 2027-01-01 — ContactInquiry Endpoint Tests
+- Added end-to-end CRUD integration test suite in `test/contact-inquiry.test.ts` and saved results in `test/contact-inquiry-test-results.md` (`6/6` tests passing).
+- Added `"test": "tsx --test test/*.test.ts"` script to `package.json`.
+
 ### 2027-01-01 — Merge Controllers & Services; Move D1/R2 to Utils
 - Merged `contact.service.ts` and `inquiry.service.ts` directly into `src/controllers/contact.controller.ts` and `src/controllers/inquiry.controller.ts`.
 - Moved Cloudflare D1 and R2 helpers from `src/services/` to `src/utils/d1.ts` and `src/utils/r2.ts`, and removed `src/services/`.
