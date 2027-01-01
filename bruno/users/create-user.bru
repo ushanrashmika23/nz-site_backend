@@ -1,0 +1,28 @@
+meta {
+  name: Create User (Super Admin)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/users
+  body: json
+  auth: bearer
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "username": "admin_user",
+    "email": "admin@onedigital.lk",
+    "password": "StrongPassword123!",
+    "role": "ADMIN",
+    "permissions": [
+      "inquiries:read",
+      "inquiries:write"
+    ]
+  }
+}

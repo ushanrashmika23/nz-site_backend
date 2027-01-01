@@ -1,0 +1,25 @@
+meta {
+  name: Update User Active Status (Super Admin)
+  type: http
+  seq: 5
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/users/:id/status
+  body: json
+  auth: bearer
+}
+
+params:path {
+  id: user_id_here
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "isActive": false
+  }
+}

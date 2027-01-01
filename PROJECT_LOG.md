@@ -24,14 +24,25 @@ This file is the single source of truth for **nx-site_backend** architecture, sc
   - `MediaAsset` — Tracks R2 objects (`id`, `key`, `fileName`, `contentType`, `size`, `url`, `createdAt`, `updatedAt`)
   - `ContactSubmission` — Stores contact/lead inquiries (`id`, `name`, `email`, `company`, `subject`, `message`, `status`, `createdAt`, `updatedAt`)
   - `ContactInquiry` — Stores project contact inquiries (`id`, `clientName`, `clientEmail`, `projectType`, `details`, `isReplied`, `repliedAt`, `createdAt`, `updatedAt`)
+  - `User` — Stores `SUPER_ADMIN` and `ADMIN` accounts (`id`, `username`, `email`, `passwordHash`, `role`, `permissions`, `isActive`, `tokenVersion`, `lastLoginAt`, `createdAt`, `updatedAt`)
 - **Migrations:**
   - `20261231102111_init` — Initial creation of `MediaAsset` and `ContactSubmission` tables.
   - `20270101172321_add_contact_inquiry` — Added `ContactInquiry` table.
+  - `20270101173935_add_user_auth_rbac` — Added `User` table for JWT single-token auth and RBAC.
 
 ## 3. API Endpoint Registry (`/api/v1`)
 
 | Method | Path | Controller | Description |
 | --- | --- | --- | --- |
+| `POST` | `/api/v1/auth/login` | `auth.controller#login` | Login with `username` or `email` + `password` (rotates `tokenVersion` for single-token login) |
+| `POST` | `/api/v1/auth/logout` | `auth.controller#logout` | Revoke active JWT |
+| `GET` | `/api/v1/auth/me` | `auth.controller#getMe` | Get authenticated user & permissions |
+| `POST` | `/api/v1/users` | `user.controller#createUser` | Create `ADMIN` or `SUPER_ADMIN` (Super Admin only) |
+| `GET` | `/api/v1/users` | `user.controller#listUsers` | List users (Super Admin only) |
+| `GET` | `/api/v1/users/:id` | `user.controller#getUserById` | Get user by ID (Super Admin only) |
+| `PATCH` | `/api/v1/users/:id/permissions` | `user.controller#updateUserPermissions` | Grant/update `ADMIN` permissions (Super Admin only) |
+| `PATCH` | `/api/v1/users/:id/status` | `user.controller#updateUserStatus` | Activate/deactivate user (Super Admin only) |
+| `DELETE` | `/api/v1/users/:id` | `user.controller#deleteUser` | Delete user (Super Admin only) |
 | `GET` | `/api/v1/health` | `health.controller#getHealth` | Service health check |
 | `GET` | `/api/v1/health/db` | `health.controller#getDatabaseHealth` | Prisma + Cloudflare D1 connectivity check |
 | `GET` | `/api/v1/storage/assets` | `storage.controller#listAssets` | List latest 50 media assets |
@@ -56,6 +67,12 @@ Defined in [src/config/env.ts](./src/config/env.ts) and documented in [.env.exam
 - `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL`
 
 ## 5. Change Log
+
+### 2027-01-01 — User Auth (JWT Single-Token) & RBAC
+- Added `User` model (`SUPER_ADMIN` / `ADMIN` roles, JSON `permissions`, `tokenVersion` for single-token login) with migration `20270101173935_add_user_auth_rbac`.
+- Added `src/config/permissions.ts`, `src/utils/jwt.ts`, `src/middlewares/auth.middleware.ts`, `src/controllers/auth.controller.ts`, `src/controllers/user.controller.ts`, `src/routes/auth.routes.ts`, and `src/routes/user.routes.ts`.
+- Protected admin/management routes on `inquiries`, `contacts`, and `storage` with `authenticate` + `requirePermission`, keeping public submission endpoints (`POST /api/v1/inquiries`, `POST /api/v1/contacts`) open.
+- Added Bruno `.bru` files under `bruno/auth/` and `bruno/users/` and integration tests in `test/auth-rbac.test.ts`.
 
 ### 2027-01-01 — Bruno Collection & Endpoint Rule
 - Added `.agents/rules/bruno-api-docs.md` and updated `AGENTS.md`, `api-engineer.md`, and `git-consistency-guardian.md` to require a `.bru` file in `bruno/` for every API endpoint.

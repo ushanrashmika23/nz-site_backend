@@ -1,0 +1,29 @@
+meta {
+  name: Update Admin Permissions (Super Admin)
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/users/:id/permissions
+  body: json
+  auth: bearer
+}
+
+params:path {
+  id: user_id_here
+}
+
+auth:bearer {
+  token: {{token}}
+}
+
+body:json {
+  {
+    "permissions": [
+      "inquiries:read",
+      "inquiries:write",
+      "contacts:read"
+    ]
+  }
+}
