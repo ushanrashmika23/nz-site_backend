@@ -23,8 +23,10 @@ This file is the single source of truth for **nx-site_backend** architecture, sc
 - **Models:**
   - `MediaAsset` — Tracks R2 objects (`id`, `key`, `fileName`, `contentType`, `size`, `url`, `createdAt`, `updatedAt`)
   - `ContactSubmission` — Stores contact/lead inquiries (`id`, `name`, `email`, `company`, `subject`, `message`, `status`, `createdAt`, `updatedAt`)
+  - `ContactInquiry` — Stores project contact inquiries (`id`, `clientName`, `clientEmail`, `projectType`, `details`, `isReplied`, `repliedAt`, `createdAt`, `updatedAt`)
 - **Migrations:**
   - `20261231102111_init` — Initial creation of `MediaAsset` and `ContactSubmission` tables.
+  - `20270101172321_add_contact_inquiry` — Added `ContactInquiry` table.
 
 ## 3. API Endpoint Registry (`/api/v1`)
 
@@ -40,6 +42,11 @@ This file is the single source of truth for **nx-site_backend** architecture, sc
 | `GET` | `/api/v1/contacts` | `contact.controller#listContacts` | List latest 50 contact submissions |
 | `GET` | `/api/v1/contacts/:id` | `contact.controller#getContactById` | Get contact submission by ID |
 | `PATCH` | `/api/v1/contacts/:id/status` | `contact.controller#updateContactStatus` | Update status (`NEW`, `REVIEWED`, `ARCHIVED`) |
+| `POST` | `/api/v1/inquiries` | `inquiry.controller#createInquiry` | Create a contact inquiry |
+| `GET` | `/api/v1/inquiries` | `inquiry.controller#listInquiries` | List contact inquiries (optional `?isReplied=true\|false`) |
+| `GET` | `/api/v1/inquiries/:id` | `inquiry.controller#getInquiryById` | Get contact inquiry by ID |
+| `PATCH` | `/api/v1/inquiries/:id` | `inquiry.controller#updateInquiry` | Update inquiry fields & reply status/date |
+| `DELETE` | `/api/v1/inquiries/:id` | `inquiry.controller#removeInquiry` | Delete contact inquiry by ID |
 
 ## 4. Environment Variable Contract
 
@@ -49,6 +56,10 @@ Defined in [src/config/env.ts](./src/config/env.ts) and documented in [.env.exam
 - `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL`
 
 ## 5. Change Log
+
+### 2027-01-01 — ContactInquiry Model & CRUD API
+- Added `ContactInquiry` model (`clientName`, `clientEmail`, `projectType`, `details`, `isReplied`, `repliedAt`, `createdAt`, `updatedAt`) in `prisma/schema.prisma` with migration `20270101172321_add_contact_inquiry`.
+- Added `src/services/inquiry.service.ts`, `src/controllers/inquiry.controller.ts`, and `src/routes/inquiry.routes.ts` mounted at `/api/v1/inquiries`.
 
 ### 2026-12-31 — Initial Backend Setup & Governance
 - Initialized pure Node.js + Express + TypeScript backend in `nx-site_backend` (removed Cloudflare Workers bindings).

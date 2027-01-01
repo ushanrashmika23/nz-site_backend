@@ -49,6 +49,11 @@ src/
 - `GET /api/v1/contacts` — List contact submissions
 - `GET /api/v1/contacts/:id` — Get a contact submission by ID
 - `PATCH /api/v1/contacts/:id/status` — Update submission status (`NEW`, `REVIEWED`, `ARCHIVED`)
+- `POST /api/v1/inquiries` — Create a contact inquiry
+- `GET /api/v1/inquiries` — List contact inquiries (`?isReplied=true|false`)
+- `GET /api/v1/inquiries/:id` — Get a contact inquiry by ID
+- `PATCH /api/v1/inquiries/:id` — Update a contact inquiry (auto-manages `repliedAt` when `isReplied` changes)
+- `DELETE /api/v1/inquiries/:id` — Delete a contact inquiry by ID
 
 ## Git Branching Strategy
 

@@ -30,3 +30,15 @@ model ContactSubmission {
   updatedAt DateTime @updatedAt
 }
 
+model ContactInquiry {
+  id          String    @id @default(cuid())
+  clientName  String
+  clientEmail String
+  projectType String
+  details     String
+  isReplied   Boolean   @default(false)
+  repliedAt   DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
