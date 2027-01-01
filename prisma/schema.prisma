@@ -18,18 +18,6 @@ model MediaAsset {
   updatedAt   DateTime @updatedAt
 }
 
-model ContactSubmission {
-  id        String   @id @default(cuid())
-  name      String
-  email     String
-  company   String?
-  subject   String?
-  message   String
-  status    String   @default("NEW")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-}
-
 model ContactInquiry {
   id          String    @id @default(cuid())
   clientName  String

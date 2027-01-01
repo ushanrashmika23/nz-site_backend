@@ -7,7 +7,7 @@ Pure **Node.js** + **Express** + **TypeScript** backend for One Digital using **
 ```text
 src/
 ├── config/          # Environment validation, Prisma client, R2 S3 client, logger
-├── controllers/     # Request handlers & domain logic (health, storage, contacts, inquiries)
+├── controllers/     # Request handlers & domain logic (auth, users, health, storage, inquiries)
 ├── middlewares/     # Error handler, 404 handler, Multer file upload
 ├── routes/          # Express routers mounted under /api/v1
 ├── utils/           # Cloudflare D1 REST helper (d1.ts) & R2 S3 helper (r2.ts)
@@ -54,10 +54,6 @@ src/
 - `POST /api/v1/storage/presign` — Generate a presigned R2 upload URL
 - `POST /api/v1/storage/upload` — Upload a file directly to R2 (`multipart/form-data`, field `file`)
 - `DELETE /api/v1/storage/assets/:id` — Delete asset from R2 and database
-- `POST /api/v1/contacts` — Create a contact submission
-- `GET /api/v1/contacts` — List contact submissions
-- `GET /api/v1/contacts/:id` — Get a contact submission by ID
-- `PATCH /api/v1/contacts/:id/status` — Update submission status (`NEW`, `REVIEWED`, `ARCHIVED`)
 - `POST /api/v1/inquiries` — Create a contact inquiry
 - `GET /api/v1/inquiries` — List contact inquiries (`?isReplied=true|false`)
 - `GET /api/v1/inquiries/:id` — Get a contact inquiry by ID
