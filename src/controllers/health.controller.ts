@@ -1,6 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { prisma } from "../config/prisma";
-import { isD1Configured, queryD1 } from "../services/d1.service";
+import { isD1Configured, queryD1 } from "../utils/d1";
 
 export function getHealth(_req: Request, res: Response): void {
   res.json({

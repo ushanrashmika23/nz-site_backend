@@ -2,7 +2,7 @@ import { app } from "./app";
 import { env } from "./config/env";
 import { logger } from "./config/logger";
 import { disconnectPrisma } from "./config/prisma";
-import { isD1Configured } from "./services/d1.service";
+import { isD1Configured } from "./utils/d1";
 
 const r2Configured = Boolean(
   env.CLOUDFLARE_ACCOUNT_ID && env.R2_ACCESS_KEY_ID && env.R2_SECRET_ACCESS_KEY

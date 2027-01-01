@@ -3,8 +3,8 @@
 ## 1. Available Project Subagents
 
 Specialized subagent specifications live in `.agents/subagents/`:
-- `api-engineer` — Express routes, controllers, Zod validation, middlewares (`src/routes/**`, `src/controllers/**`, `src/middlewares/**`)
-- `data-storage-engineer` — Prisma schema/migrations, D1 REST service, R2 S3 service (`prisma/**`, `src/services/**`, `src/config/prisma.ts`, `src/config/r2.ts`)
+- `api-engineer` — Express routes, controllers (including Prisma domain logic), Zod validation, middlewares (`src/routes/**`, `src/controllers/**`, `src/middlewares/**`)
+- `data-storage-engineer` — Prisma schema/migrations, D1 REST utility, R2 S3 utility (`prisma/**`, `src/utils/**`, `src/config/prisma.ts`, `src/config/r2.ts`)
 - `git-consistency-guardian` — Git branches, `PROJECT_LOG.md`, `.env.example`, `AGENTS.md`, `BRANCHING.md`
 - `qa-verifier` — Read-only verification (`npm run typecheck`, `npm run build`, `npx prisma generate`)
 

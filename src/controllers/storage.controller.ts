@@ -7,7 +7,7 @@ import {
   deleteFromR2,
   getPublicUrl,
   uploadToR2,
-} from "../services/r2.service";
+} from "../utils/r2";
 
 const presignSchema = z.object({
   fileName: z.string().min(1).max(255),

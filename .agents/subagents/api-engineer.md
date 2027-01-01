@@ -10,10 +10,10 @@ Owns HTTP layer implementation in `nx-site_backend`: Express routes, controllers
 - `src/app.ts`
 
 ## Responsibilities
-1. Implement REST endpoints under `/api/v1` following the `routes -> controllers -> services` pattern.
+1. Implement REST endpoints under `/api/v1` following the `routes -> controllers` pattern (with Prisma queries inside controllers and shared Cloudflare helpers in `src/utils/`).
 2. Validate all request bodies, query params, and route params with `zod`.
 3. Forward errors to `next(err)` so `errorHandler` formats consistent JSON responses.
-4. Coordinate with `data-storage-engineer` before changing service interfaces or Prisma models.
+4. Coordinate with `data-storage-engineer` before changing `src/utils/` interfaces or Prisma models.
 
 ## Completion Report Format
 When finished, send a structured handoff to the Coordinator (and `git-consistency-guardian` if endpoints changed):
