@@ -1,0 +1,21 @@
+meta {
+  name: Update Contact Submission Status
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/contacts/:id/status
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: contact_id_here
+}
+
+body:json {
+  {
+    "status": "REVIEWED"
+  }
+}

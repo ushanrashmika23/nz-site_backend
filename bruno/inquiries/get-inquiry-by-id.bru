@@ -1,0 +1,15 @@
+meta {
+  name: Get Contact Inquiry By ID
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/inquiries/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: inquiry_id_here
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Create Contact Submission
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/contacts
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "name": "John Silva",
+    "email": "john@example.com",
+    "company": "Acme Corp",
+    "subject": "Website Redesign",
+    "message": "Looking to rebuild our corporate site."
+  }
+}
