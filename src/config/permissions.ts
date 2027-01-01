@@ -5,8 +5,6 @@ export const PERMISSIONS = {
   INQUIRIES_READ: "inquiries:read",
   INQUIRIES_WRITE: "inquiries:write",
   INQUIRIES_DELETE: "inquiries:delete",
-  CONTACTS_READ: "contacts:read",
-  CONTACTS_WRITE: "contacts:write",
   STORAGE_READ: "storage:read",
   STORAGE_WRITE: "storage:write",
   STORAGE_DELETE: "storage:delete",

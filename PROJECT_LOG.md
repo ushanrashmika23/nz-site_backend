@@ -22,13 +22,13 @@ This file is the single source of truth for **nx-site_backend** architecture, sc
 - **Config:** [prisma7.config.ts](./prisma7.config.ts)
 - **Models:**
   - `MediaAsset` — Tracks R2 objects (`id`, `key`, `fileName`, `contentType`, `size`, `url`, `createdAt`, `updatedAt`)
-  - `ContactSubmission` — Stores contact/lead inquiries (`id`, `name`, `email`, `company`, `subject`, `message`, `status`, `createdAt`, `updatedAt`)
   - `ContactInquiry` — Stores project contact inquiries (`id`, `clientName`, `clientEmail`, `projectType`, `details`, `isReplied`, `repliedAt`, `createdAt`, `updatedAt`)
   - `User` — Stores `SUPER_ADMIN` and `ADMIN` accounts (`id`, `username`, `email`, `passwordHash`, `role`, `permissions`, `isActive`, `tokenVersion`, `lastLoginAt`, `createdAt`, `updatedAt`)
 - **Migrations:**
   - `20261231102111_init` — Initial creation of `MediaAsset` and `ContactSubmission` tables.
   - `20270101172321_add_contact_inquiry` — Added `ContactInquiry` table.
   - `20270101173935_add_user_auth_rbac` — Added `User` table for JWT single-token auth and RBAC.
+  - `20270101174839_remove_contact_submission` — Removed `ContactSubmission` table.
 
 ## 3. API Endpoint Registry (`/api/v1`)
 
@@ -49,10 +49,6 @@ This file is the single source of truth for **nx-site_backend** architecture, sc
 | `POST` | `/api/v1/storage/presign` | `storage.controller#createPresignedUpload` | Generate R2 presigned PUT URL |
 | `POST` | `/api/v1/storage/upload` | `storage.controller#uploadAsset` | Multipart upload to R2 + DB record |
 | `DELETE` | `/api/v1/storage/assets/:id` | `storage.controller#deleteAsset` | Delete asset from R2 + DB |
-| `POST` | `/api/v1/contacts` | `contact.controller#createContact` | Create contact submission |
-| `GET` | `/api/v1/contacts` | `contact.controller#listContacts` | List latest 50 contact submissions |
-| `GET` | `/api/v1/contacts/:id` | `contact.controller#getContactById` | Get contact submission by ID |
-| `PATCH` | `/api/v1/contacts/:id/status` | `contact.controller#updateContactStatus` | Update status (`NEW`, `REVIEWED`, `ARCHIVED`) |
 | `POST` | `/api/v1/inquiries` | `inquiry.controller#createInquiry` | Create a contact inquiry |
 | `GET` | `/api/v1/inquiries` | `inquiry.controller#listInquiries` | List contact inquiries (optional `?isReplied=true\|false`) |
 | `GET` | `/api/v1/inquiries/:id` | `inquiry.controller#getInquiryById` | Get contact inquiry by ID |
@@ -67,6 +63,10 @@ Defined in [src/config/env.ts](./src/config/env.ts) and documented in [.env.exam
 - `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL`
 
 ## 5. Change Log
+
+### 2027-01-01 — Remove ContactSubmission Section
+- Removed `ContactSubmission` model from `prisma/schema.prisma` with migration to drop the table.
+- Removed `contact.controller.ts`, `contact.routes.ts`, `CONTACTS_READ`/`CONTACTS_WRITE` permissions, and `bruno/contacts/` requests.
 
 ### 2027-01-01 — User Auth (JWT Single-Token) & RBAC
 - Added `User` model (`SUPER_ADMIN` / `ADMIN` roles, JSON `permissions`, `tokenVersion` for single-token login) with migration `20270101173935_add_user_auth_rbac`.
