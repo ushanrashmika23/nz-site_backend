@@ -1,0 +1,22 @@
+meta {
+  name: Update Contact Inquiry
+  type: http
+  seq: 4
+}
+
+patch {
+  url: {{baseUrl}}/api/v1/inquiries/:id
+  body: json
+  auth: inherit
+}
+
+params:path {
+  id: inquiry_id_here
+}
+
+body:json {
+  {
+    "isReplied": true,
+    "details": "Updated scope: includes Cloudflare R2 media uploads."
+  }
+}

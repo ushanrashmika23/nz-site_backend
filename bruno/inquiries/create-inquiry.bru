@@ -1,0 +1,20 @@
+meta {
+  name: Create Contact Inquiry
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/inquiries
+  body: json
+  auth: inherit
+}
+
+body:json {
+  {
+    "clientName": "Alice Perera",
+    "clientEmail": "alice@example.com",
+    "projectType": "Web Application",
+    "details": "Need a Next.js + Node.js marketing and inquiry platform."
+  }
+}

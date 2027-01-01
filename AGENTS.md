@@ -32,8 +32,9 @@ Before committing any code change:
    - Environment variables (`src/config/env.ts`, `.env.example`)
    - Dependencies (`package.json`) or architectural patterns
    You MUST update [PROJECT_LOG.md](./PROJECT_LOG.md) in the same commit/PR so the project state remains auditable and consistent.
-2. **Contract Sync:** Keep `src/config/env.ts`, `.env.example`, `README.md`, and `PROJECT_LOG.md` synchronized at all times.
-3. **Architecture Boundaries:**
+2. **Contract Sync:** Keep `src/config/env.ts`, `.env.example`, `README.md`, `PROJECT_LOG.md`, and the `bruno/` collection synchronized at all times.
+3. **Bruno Endpoint Coverage:** Every API endpoint MUST have a matching `.bru` file in `bruno/` per [.agents/rules/bruno-api-docs.md](./.agents/rules/bruno-api-docs.md).
+4. **Architecture Boundaries:**
    - Pure **Node.js + Express** only (no Cloudflare Workers runtime bindings).
    - Routes (`src/routes/`) only wire middleware + controller functions.
    - Controllers (`src/controllers/`) handle request parsing/validation (Zod), Prisma queries, and HTTP responses.

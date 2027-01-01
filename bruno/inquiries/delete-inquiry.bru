@@ -1,0 +1,15 @@
+meta {
+  name: Delete Contact Inquiry
+  type: http
+  seq: 5
+}
+
+delete {
+  url: {{baseUrl}}/api/v1/inquiries/:id
+  body: none
+  auth: inherit
+}
+
+params:path {
+  id: inquiry_id_here
+}

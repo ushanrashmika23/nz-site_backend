@@ -1,0 +1,15 @@
+meta {
+  name: List Contact Inquiries
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/inquiries
+  body: none
+  auth: inherit
+}
+
+params:query {
+  ~isReplied: false
+}

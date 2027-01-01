@@ -57,6 +57,10 @@ Defined in [src/config/env.ts](./src/config/env.ts) and documented in [.env.exam
 
 ## 5. Change Log
 
+### 2027-01-01 — Bruno Collection & Endpoint Rule
+- Added `.agents/rules/bruno-api-docs.md` and updated `AGENTS.md`, `api-engineer.md`, and `git-consistency-guardian.md` to require a `.bru` file in `bruno/` for every API endpoint.
+- Created `bruno/` collection (`bruno.json`, `environments/local.bru`, and 15 `.bru` files covering `health`, `storage`, `contacts`, and `inquiries`).
+
 ### 2027-01-01 — ContactInquiry Endpoint Tests
 - Added end-to-end CRUD integration test suite in `test/contact-inquiry.test.ts` and saved results in `test/contact-inquiry-test-results.md` (`6/6` tests passing).
 - Added `"test": "tsx --test test/*.test.ts"` script to `package.json`.
