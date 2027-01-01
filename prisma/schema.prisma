@@ -42,3 +42,17 @@ model ContactInquiry {
   updatedAt   DateTime  @updatedAt
 }
 
+model User {
+  id           String    @id @default(cuid())
+  username     String    @unique
+  email        String    @unique
+  passwordHash String
+  role         String    @default("ADMIN")
+  permissions  String    @default("[]")
+  isActive     Boolean   @default(true)
+  tokenVersion Int       @default(1)
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+

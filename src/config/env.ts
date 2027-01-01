@@ -7,6 +7,10 @@ const envSchema = z.object({
   CORS_ORIGIN: z.string().default("http://localhost:3000"),
   DATABASE_URL: z.string().default("file:./dev.db"),
 
+  // JWT Auth
+  JWT_SECRET: z.string().min(16).default("dev-only-change-this-jwt-secret-key"),
+  JWT_EXPIRES_IN: z.string().default("7d"),
+
   // Cloudflare D1 REST API
   CLOUDFLARE_ACCOUNT_ID: z.string().optional(),
   CLOUDFLARE_API_TOKEN: z.string().optional(),

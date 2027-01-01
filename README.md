@@ -39,6 +39,15 @@ src/
 
 ## API Endpoints (`/api/v1`)
 
+- `POST /api/v1/auth/login` — Login with `username` or `email` + `password` (single active JWT per user)
+- `POST /api/v1/auth/logout` — Revoke current JWT
+- `GET /api/v1/auth/me` — Current user profile & effective permissions
+- `POST /api/v1/users` — Create `ADMIN` or `SUPER_ADMIN` (Super Admin only)
+- `GET /api/v1/users` — List users (Super Admin only)
+- `GET /api/v1/users/:id` — Get user by ID (Super Admin only)
+- `PATCH /api/v1/users/:id/permissions` — Grant/update `ADMIN` permissions (Super Admin only)
+- `PATCH /api/v1/users/:id/status` — Activate/deactivate user (Super Admin only)
+- `DELETE /api/v1/users/:id` — Delete user (Super Admin only)
 - `GET /api/v1/health` — Service health check
 - `GET /api/v1/health/db` — Prisma + Cloudflare D1 connectivity check
 - `GET /api/v1/storage/assets` — List uploaded media assets
