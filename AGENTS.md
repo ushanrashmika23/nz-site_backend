@@ -36,8 +36,8 @@ Before committing any code change:
 3. **Architecture Boundaries:**
    - Pure **Node.js + Express** only (no Cloudflare Workers runtime bindings).
    - Routes (`src/routes/`) only wire middleware + controller functions.
-   - Controllers (`src/controllers/`) handle request parsing/validation (Zod) and HTTP responses.
-   - Services (`src/services/`) own business logic, Prisma queries, D1 REST calls, and R2 S3 operations.
+   - Controllers (`src/controllers/`) handle request parsing/validation (Zod), Prisma queries, and HTTP responses.
+   - Utils (`src/utils/`) own shared Cloudflare D1 REST helpers (`d1.ts`) and R2 S3 helpers (`r2.ts`).
    - Config (`src/config/`) owns env validation, singletons (`prisma`, `r2`), and structured logging (`logger`).
 
 ## 4. Subagents & Inter-Agent Communication

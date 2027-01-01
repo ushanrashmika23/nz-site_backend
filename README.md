@@ -6,11 +6,11 @@ Pure **Node.js** + **Express** + **TypeScript** backend for One Digital using **
 
 ```text
 src/
-├── config/          # Environment validation, Prisma client, R2 S3 client
-├── controllers/     # Request handlers (health, storage, contacts)
+├── config/          # Environment validation, Prisma client, R2 S3 client, logger
+├── controllers/     # Request handlers & domain logic (health, storage, contacts, inquiries)
 ├── middlewares/     # Error handler, 404 handler, Multer file upload
 ├── routes/          # Express routers mounted under /api/v1
-├── services/        # Business logic, Cloudflare D1 HTTP client, R2 service
+├── utils/           # Cloudflare D1 REST helper (d1.ts) & R2 S3 helper (r2.ts)
 ├── app.ts           # Express app setup
 └── server.ts        # Node.js HTTP server & graceful shutdown
 ```

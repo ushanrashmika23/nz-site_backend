@@ -1,12 +1,6 @@
 import type { NextFunction, Request, Response } from "express";
 import { z } from "zod";
-import {
-  createContactInquiry,
-  deleteContactInquiry,
-  findContactInquiryById,
-  listContactInquiries,
-  updateContactInquiry,
-} from "../services/inquiry.service";
+import { prisma } from "../config/prisma";
 
 const createInquirySchema = z.object({
   clientName: z.string().min(1).max(120),
@@ -43,7 +37,9 @@ export async function createInquiry(
       return;
     }
 
-    const inquiry = await createContactInquiry(parsed.data);
+    const inquiry = await prisma.contactInquiry.create({
+      data: parsed.data,
+    });
     res.status(201).json({ inquiry });
   } catch (err) {
     next(err);
@@ -61,7 +57,11 @@ export async function listInquiries(
     if (rawIsReplied === "true") isReplied = true;
     else if (rawIsReplied === "false") isReplied = false;
 
-    const inquiries = await listContactInquiries({ isReplied });
+    const inquiries = await prisma.contactInquiry.findMany({
+      where: isReplied !== undefined ? { isReplied } : undefined,
+      orderBy: { createdAt: "desc" },
+      take: 50,
+    });
     res.json({ inquiries });
   } catch (err) {
     next(err);
@@ -75,7 +75,7 @@ export async function getInquiryById(
 ): Promise<void> {
   try {
     const id = String(req.params.id);
-    const inquiry = await findContactInquiryById(id);
+    const inquiry = await prisma.contactInquiry.findUnique({ where: { id } });
 
     if (!inquiry) {
       res.status(404).json({ error: "Contact inquiry not found" });
@@ -105,13 +105,26 @@ export async function updateInquiry(
       return;
     }
 
-    const existing = await findContactInquiryById(id);
+    const existing = await prisma.contactInquiry.findUnique({ where: { id } });
     if (!existing) {
       res.status(404).json({ error: "Contact inquiry not found" });
       return;
     }
 
-    const inquiry = await updateContactInquiry(id, parsed.data);
+    const updateData = { ...parsed.data };
+    if (parsed.data.isReplied === true && parsed.data.repliedAt === undefined) {
+      updateData.repliedAt = new Date();
+    } else if (
+      parsed.data.isReplied === false &&
+      parsed.data.repliedAt === undefined
+    ) {
+      updateData.repliedAt = null;
+    }
+
+    const inquiry = await prisma.contactInquiry.update({
+      where: { id },
+      data: updateData,
+    });
     res.json({ inquiry });
   } catch (err) {
     next(err);
@@ -125,14 +138,14 @@ export async function removeInquiry(
 ): Promise<void> {
   try {
     const id = String(req.params.id);
-    const existing = await findContactInquiryById(id);
+    const existing = await prisma.contactInquiry.findUnique({ where: { id } });
 
     if (!existing) {
       res.status(404).json({ error: "Contact inquiry not found" });
       return;
     }
 
-    await deleteContactInquiry(id);
+    await prisma.contactInquiry.delete({ where: { id } });
     res.json({ deleted: true, id });
   } catch (err) {
     next(err);

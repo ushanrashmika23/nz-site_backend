@@ -11,8 +11,8 @@ This file is the single source of truth for **nx-site_backend** architecture, sc
 | Runtime | Node.js (v24+) + TypeScript (CommonJS) |
 | Web Framework | Express 5 (`src/app.ts`, `src/server.ts`) |
 | ORM & Local DB | Prisma `7.10.1` + `@prisma/adapter-better-sqlite3` (`dev.db`) |
-| Remote SQL DB | Cloudflare D1 via REST API (`src/services/d1.service.ts`) |
-| Object Storage | Cloudflare R2 via `@aws-sdk/client-s3` (`src/services/r2.service.ts`) |
+| Remote SQL DB | Cloudflare D1 via REST API (`src/utils/d1.ts`) |
+| Object Storage | Cloudflare R2 via `@aws-sdk/client-s3` (`src/utils/r2.ts`) |
 | Validation | Zod v4 |
 | Branches | `main` (prod), `dev` (integration), `dev1` (active dev) |
 
@@ -56,6 +56,10 @@ Defined in [src/config/env.ts](./src/config/env.ts) and documented in [.env.exam
 - `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_BUCKET_NAME`, `R2_PUBLIC_URL`
 
 ## 5. Change Log
+
+### 2027-01-01 — Merge Controllers & Services; Move D1/R2 to Utils
+- Merged `contact.service.ts` and `inquiry.service.ts` directly into `src/controllers/contact.controller.ts` and `src/controllers/inquiry.controller.ts`.
+- Moved Cloudflare D1 and R2 helpers from `src/services/` to `src/utils/d1.ts` and `src/utils/r2.ts`, and removed `src/services/`.
 
 ### 2027-01-01 — ContactInquiry Model & CRUD API
 - Added `ContactInquiry` model (`clientName`, `clientEmail`, `projectType`, `details`, `isReplied`, `repliedAt`, `createdAt`, `updatedAt`) in `prisma/schema.prisma` with migration `20270101172321_add_contact_inquiry`.
